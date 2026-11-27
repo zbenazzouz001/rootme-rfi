@@ -1,11 +1,15 @@
 <?php
 echo "<pre>";
-echo "Répertoire courant : " . getcwd() . "\n\n";
-echo "Contenu du répertoire courant :\n";
-print_r(scandir("."));
-echo "\nContenu de /var/www/html :\n";
-print_r(scandir("/var/www/html"));
-echo "\nContenu de / :\n";
-print_r(scandir("/"));
+echo "ADMIN :\n";
+print_r(scandir("/var/www/html/admin"));
+
+echo "\nINC :\n";
+print_r(scandir("/var/www/html/inc"));
+
+echo "\nHOME :\n";
+print_r(scandir("/home"));
+
+echo "\nTMP :\n";
+print_r(scandir("/tmp"));
 echo "</pre>";
 ?>
